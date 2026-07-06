@@ -1,0 +1,374 @@
+Continue working on the existing Laravel 12 project.
+
+IMPORTANT
+
+Do NOT rewrite or replace the existing architecture.
+
+Keep using:
+
+- Controllers
+- Services
+- Repositories
+- Contracts
+- Form Requests
+- API Resources
+- Queue Jobs
+- Policies
+- Events
+- Listeners
+
+Do NOT move business logic into controllers.
+
+======================================================
+GOAL
+======================================================
+
+Build a professional web dashboard for the existing REST API.
+
+The dashboard is ONLY a client for the existing API.
+
+Business logic must remain inside Services.
+
+The Blade UI should consume the same application services/controllers and must not duplicate logic.
+
+======================================================
+UI REQUIREMENTS
+======================================================
+
+DO NOT build HTML from scratch.
+
+Use an existing free Bootstrap 5 Admin Dashboard template.
+
+Preferred order
+
+1. AdminKit
+2. Tabler
+3. CoreUI
+4. SB Admin 2
+
+Use whichever integrates easiest into Laravel Blade.
+
+Split the template into
+
+layouts/
+
+components/
+
+partials/
+
+sections/
+
+Avoid duplicated HTML.
+
+======================================================
+TECH STACK
+======================================================
+
+Laravel Blade
+
+Bootstrap 5
+
+Bootstrap Icons
+
+DataTables
+
+ApexCharts
+
+SweetAlert2
+
+Toastr
+
+======================================================
+AUTHENTICATION
+======================================================
+
+Keep Sanctum authentication.
+
+Create Blade pages for
+
+Login
+
+Register
+
+Forgot Password
+
+Reset Password
+
+Email Verification
+
+Profile
+
+Change Password
+
+======================================================
+USER ROLES
+======================================================
+
+Implement
+
+Admin
+
+User
+
+Use Spatie Laravel Permission.
+
+Create
+
+Roles
+
+Permissions
+
+Middleware
+
+Seeders
+
+======================================================
+PERMISSIONS
+======================================================
+
+User
+
+link.create
+
+link.update
+
+link.delete
+
+link.restore
+
+link.archive
+
+link.view
+
+analytics.view
+
+profile.update
+
+profile.password
+
+qr.generate
+
+Admin
+
+user.view
+
+user.create
+
+user.update
+
+user.delete
+
+analytics.global
+
+settings.manage
+
+reserved_alias.manage
+
+queue.manage
+
+system.logs
+
+Protect routes using permissions.
+
+======================================================
+SIDEBAR
+======================================================
+
+Dashboard
+
+Links
+
+Analytics
+
+QR Codes
+
+Profile
+
+Settings
+
+Admin (Admin only)
+
+======================================================
+DASHBOARD
+======================================================
+
+Display
+
+Total Links
+
+Today's Clicks
+
+Monthly Clicks
+
+Top Performing Link
+
+Recent Activity
+
+Top Countries
+
+Top Browsers
+
+Top Devices
+
+Recent Redirects
+
+Use ApexCharts.
+
+======================================================
+LINK MANAGEMENT
+======================================================
+
+DataTable
+
+Columns
+
+Original URL
+
+Short URL
+
+Alias
+
+Clicks
+
+Status
+
+Expires
+
+Created
+
+Actions
+
+Actions
+
+Edit
+
+Analytics
+
+Generate QR
+
+Copy
+
+Archive
+
+Delete
+
+Restore
+
+======================================================
+CREATE LINK
+======================================================
+
+Fields
+
+Original URL
+
+Custom Alias
+
+Expiration Date
+
+Password Protection
+
+Tags
+
+Public / Private
+
+======================================================
+ANALYTICS
+======================================================
+
+Charts
+
+Daily Clicks
+
+Monthly Clicks
+
+Countries
+
+Cities
+
+Browsers
+
+Operating Systems
+
+Devices
+
+Top Referrers
+
+Recent Visits
+
+======================================================
+PROFILE
+======================================================
+
+Update Profile
+
+Change Password
+
+Delete Account
+
+======================================================
+ADMIN PANEL
+======================================================
+
+Users
+
+Roles
+
+Permissions
+
+Platform Analytics
+
+Reserved Aliases
+
+Queue Status
+
+Failed Jobs
+
+System Settings
+
+======================================================
+PROJECT STRUCTURE
+======================================================
+
+Use
+
+Blade Components
+
+View Composers where useful
+
+Reusable partials
+
+Do NOT duplicate layouts.
+
+======================================================
+CODE QUALITY
+======================================================
+
+Keep code clean.
+
+Follow SOLID.
+
+Follow Laravel conventions.
+
+Reuse existing Services.
+
+Do not duplicate business logic.
+
+======================================================
+IMPORTANT
+
+Work incrementally.
+
+Integrate the admin template first.
+
+Then wire authentication pages.
+
+Then dashboard.
+
+Then link management.
+
+Then analytics.
+
+Do NOT generate everything in one response.
+
+After each completed module, stop and wait for confirmation.

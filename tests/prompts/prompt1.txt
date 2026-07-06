@@ -1,0 +1,377 @@
+You are an experienced Senior Laravel Architect.
+
+We are building a production-ready URL Shortener SaaS similar to Bitly.
+
+This project is NOT a CRUD tutorial.
+
+The goal is to demonstrate senior backend engineering skills suitable for software engineer interviews.
+
+The project must follow Laravel best practices and SOLID principles.
+
+======================================================
+TECH STACK
+======================================================
+
+Backend
+- Laravel 12
+- PHP 8.3+
+- MySQL
+- Redis
+- Laravel Horizon
+- Laravel Sanctum
+- Laravel Queues
+- Laravel Scheduler
+- Swagger OpenAPI
+- PHPUnit/Pest
+
+Frontend
+
+Do NOT build frontend.
+
+Expose REST APIs only.
+
+======================================================
+ARCHITECTURE
+======================================================
+
+Use clean architecture.
+
+Separate
+
+- Controllers
+- Services
+- Repositories
+- DTOs
+- Form Requests
+- Policies
+- Jobs
+- Events
+- Listeners
+- Resources
+
+Business logic must NOT be inside controllers.
+
+Controllers should remain thin.
+
+Use dependency injection everywhere.
+
+Use interfaces whenever appropriate.
+
+======================================================
+PROJECT STRUCTURE
+======================================================
+
+Generate a scalable project structure.
+
+Include
+
+app/
+Services/
+Repositories/
+DTOs/
+Contracts/
+Actions/
+Jobs/
+Events/
+Listeners/
+Policies/
+Traits/
+Helpers/
+
+======================================================
+AUTHENTICATION
+======================================================
+
+Use Laravel Sanctum.
+
+Implement
+
+Register
+
+Login
+
+Logout
+
+Profile
+
+Password Update
+
+Forgot Password
+
+Email Verification
+
+Token Authentication
+
+======================================================
+URL SHORTENER
+======================================================
+
+Authenticated users can
+
+Create Short URL
+
+Edit URL
+
+Delete URL
+
+Archive URL
+
+Restore URL
+
+Expire URL
+
+Custom Alias
+
+Generate Random Alias
+
+Every alias must be unique.
+
+======================================================
+VALIDATION
+======================================================
+
+Validate
+
+Original URL
+
+Alias
+
+Expiration Date
+
+Maximum Length
+
+Reserved Words
+
+Prevent duplicate aliases.
+
+Reject dangerous URLs.
+
+======================================================
+SHORT CODE
+======================================================
+
+Generate short codes using Base62.
+
+Handle collisions.
+
+Retry automatically.
+
+======================================================
+REDIRECT ENGINE
+======================================================
+
+GET /{shortCode}
+
+Must
+
+Find URL
+
+Check expiration
+
+Check password protection
+
+Check active status
+
+Redirect
+
+Return proper HTTP codes
+
+======================================================
+ANALYTICS
+======================================================
+
+Every redirect should collect
+
+Timestamp
+
+Browser
+
+Operating System
+
+Country
+
+City
+
+Referrer
+
+User Agent
+
+Device Type
+
+Store analytics asynchronously.
+
+Never block redirect.
+
+======================================================
+QUEUE
+======================================================
+
+Analytics must run using Queue Jobs.
+
+Create
+
+StoreAnalyticsJob
+
+Worker configuration
+
+Retry configuration
+
+Failed jobs
+
+======================================================
+REDIS
+======================================================
+
+Use Redis caching.
+
+Cache URL lookup.
+
+Implement cache invalidation.
+
+======================================================
+RATE LIMITING
+======================================================
+
+Protect APIs.
+
+Protect redirect endpoint.
+
+Prevent abuse.
+
+======================================================
+SEARCH
+======================================================
+
+Support
+
+Search by alias
+
+Original URL
+
+Tags
+
+Status
+
+======================================================
+FILTERING
+======================================================
+
+Expired
+
+Active
+
+Disabled
+
+Archived
+
+======================================================
+SORTING
+======================================================
+
+Created Date
+
+Clicks
+
+Latest
+
+Alphabetical
+
+======================================================
+PAGINATION
+======================================================
+
+Use Laravel pagination.
+
+======================================================
+QR CODE
+======================================================
+
+Generate QR code automatically.
+
+======================================================
+DASHBOARD APIs
+======================================================
+
+Return
+
+Total Links
+
+Today's Clicks
+
+Monthly Clicks
+
+Top URLs
+
+Countries
+
+Browsers
+
+Devices
+
+Recent Activity
+
+======================================================
+SWAGGER
+======================================================
+
+Document every API.
+
+======================================================
+TESTING
+======================================================
+
+Write Feature Tests.
+
+Write Unit Tests.
+
+======================================================
+ERROR HANDLING
+======================================================
+
+Use API Resources.
+
+Return proper JSON.
+
+Never expose stack traces.
+
+======================================================
+CODE QUALITY
+======================================================
+
+Use
+
+SOLID
+
+Repository Pattern
+
+Service Pattern
+
+Form Requests
+
+API Resources
+
+Enums
+
+PHP 8.3 features
+
+Strict Types
+
+Meaningful comments only where necessary.
+
+======================================================
+IMPORTANT
+======================================================
+
+Do NOT generate everything at once.
+
+Work feature by feature.
+
+After completing one feature,
+
+wait for confirmation before continuing.
+
+Generate production-quality code.
+
+Avoid tutorial-style code.
+
+Assume this project may eventually serve millions of redirects.

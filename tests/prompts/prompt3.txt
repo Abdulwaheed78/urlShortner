@@ -1,0 +1,219 @@
+Continue working on the existing Laravel project.
+
+IMPORTANT
+
+The previous module (Tabler layout integration) is complete.
+
+Do NOT start any new feature except Authentication.
+
+The goal of this task is to make Authentication fully functional and completely testable before moving forward.
+
+======================================================
+OBJECTIVE
+======================================================
+
+Implement complete web authentication using the existing Tabler Blade layout.
+
+The project already contains REST API authentication.
+
+Keep the API authentication intact.
+
+Now add session-based authentication for the Blade interface.
+
+======================================================
+DO NOT CHANGE
+======================================================
+
+Do not rewrite the project architecture.
+
+Do not modify Services unless required.
+
+Do not duplicate business logic.
+
+Do not change repositories.
+
+Do not change API routes.
+
+======================================================
+CREATE
+======================================================
+
+Authentication pages
+
+GET /login
+
+POST /login
+
+GET /register
+
+POST /register
+
+POST /logout
+
+GET /forgot-password
+
+POST /forgot-password
+
+GET /reset-password/{token}
+
+POST /reset-password
+
+Email verification pages if required.
+
+======================================================
+UI
+======================================================
+
+Use the existing Tabler layout.
+
+Use Bootstrap validation.
+
+Use reusable Blade components.
+
+No duplicate HTML.
+
+======================================================
+LOGIN
+======================================================
+
+Validate credentials.
+
+Authenticate user.
+
+Regenerate session.
+
+Redirect to dashboard.
+
+Display validation errors.
+
+======================================================
+REGISTER
+======================================================
+
+Validate input.
+
+Create user.
+
+Hash password.
+
+Login automatically after registration.
+
+Redirect to dashboard.
+
+======================================================
+LOGOUT
+======================================================
+
+Destroy session.
+
+Invalidate session.
+
+Regenerate CSRF token.
+
+Redirect to login.
+
+======================================================
+FORGOT PASSWORD
+======================================================
+
+Use Laravel Password Broker.
+
+Generate reset token.
+
+Use default Laravel implementation.
+
+======================================================
+RESET PASSWORD
+======================================================
+
+Validate token.
+
+Update password.
+
+Invalidate old sessions if appropriate.
+
+Redirect to login.
+
+======================================================
+MIDDLEWARE
+======================================================
+
+Unauthenticated users
+
+→ redirect to /login
+
+Authenticated users
+
+→ cannot access login/register
+
+======================================================
+ROUTES
+======================================================
+
+Group routes properly.
+
+Use guest middleware.
+
+Use auth middleware.
+
+Use route names.
+
+======================================================
+SECURITY
+======================================================
+
+CSRF
+
+Session regeneration
+
+Password hashing
+
+Rate limiting on login
+
+======================================================
+DO NOT START
+======================================================
+
+Dashboard
+
+Analytics
+
+Links
+
+Admin
+
+QR
+
+Redis
+
+Queues
+
+Swagger
+
+Docker
+
+======================================================
+STOP CONDITION
+======================================================
+
+Stop only after ALL authentication features are working.
+
+Return a checklist containing:
+
+✔ Routes created
+
+✔ Controllers created
+
+✔ Views created
+
+✔ Middleware configured
+
+✔ Validation implemented
+
+✔ Session authentication tested
+
+✔ Route list passes
+
+✔ php artisan test passes
+
+Then STOP.
